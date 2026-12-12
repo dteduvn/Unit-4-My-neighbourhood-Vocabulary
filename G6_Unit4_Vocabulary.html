@@ -2,7 +2,7 @@
 <html lang="vi"><head>
 <meta name="robots" content="noindex,nofollow,noarchive"><!-- dt-brand: © D&T Academy (Nam Ban – Lâm Hà – Lâm Đồng). Tài liệu nội bộ dành cho học viên. Không sao chép, phát tán. -->
 <meta charset="utf-8">
-<meta name="dt-version" content="20261212"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dt-version" content="20261212a"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lớp 6 · Unit 4 My neighbourhood · Ôn luyện – D&amp;T Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -224,7 +224,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 /* ---------- Gửi kết quả ---------- */
 function report(a,score,total){
  attempts[a]=(attempts[a]||0)+1;store.set('attempts',attempts);
- const o={key:CFG.key,lop:'Lớp 6',name:studentName||'(chưa nhập tên)',unit:U.n,activity:'Unit '+U.n+' – '+LBL(a),score:score,total:total,attempt:attempts[a],text:'Ôn luyện Unit '+U.n,time:new Date().toISOString()};
+ const o={key:CFG.key,lop:'Lớp 6',name:studentName||'(chưa nhập tên)',unit:U.n,activity:(ACTS[IDX(a)][2]===1?'Từ vựng':'Ngữ pháp')+' Unit '+U.n+' – '+LBL(a),score:score,total:total,attempt:attempts[a],text:'Ôn luyện Unit '+U.n,time:new Date().toISOString()};
  try{fetch(CFG.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),keepalive:true}).catch(()=>{})}catch(e){}}
 /* Kết thúc một bài: đạt ≥80% (đúng ngay lần đầu) mới được mở bài sau */
 function finish(a,score,total,msg,needPass){
@@ -447,7 +447,7 @@ function route(){stopSay();window.scrollTo(0,0);const h=location.hash.replace(/^
 $('#who').onclick=()=>{location.hash='#/';setTimeout(()=>{const i=$('#nm');if(i)i.focus()},60)};
 window.addEventListener('hashchange',route);route();
 /* ---------- Tự cập nhật bản mới ---------- */
-const DT_VER="20261212";
+const DT_VER="20261212a";
 (function(){const nm=decodeURIComponent(location.pathname.split('/').pop()||'').replace(/\.html?$/i,'');if(!nm)return;const VF='ver_'+nm+'.txt';
  const busy=()=>{const p=document.getElementById('pn');return !!(p&&!p.querySelector('.done-box,.lockbox'))};
  function check(){try{fetch(VF+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!/^\d{8}[a-z]?$/.test(v)||v<=DT_VER)return;
